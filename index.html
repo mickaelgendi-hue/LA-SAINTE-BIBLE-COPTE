@@ -447,6 +447,15 @@ body.tvmode{background:#000;overflow:hidden}
 .ms-dp{margin-top:10px;font:600 15px "Atkinson Hyperlegible Next",sans-serif;border:0;background:#1c1b1f;color:#ffc107;border-radius:999px;padding:9px 18px;cursor:pointer}
 .lit-dpinfo{display:flex;gap:12px;align-items:center;margin-top:16px}.lit-dpinfo>span{font-size:30px}
 .tv-view{position:fixed}
+/* Ce que j'ai compris : points à toucher */
+.cf-ul{list-style:none;padding:0;margin:6px 0 10px}.cf-pt{margin:0 0 8px}
+.cf-pb{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:600 16px/1.35 var(--sans);color:var(--ink);cursor:pointer}
+.cf-pb i{font-style:normal;font-size:20px;color:var(--gold);transition:transform .2s;margin-left:auto}.cf-pb[aria-expanded="true"]{border-color:var(--gold);background:#fffaf0}.cf-pb[aria-expanded="true"] i{transform:rotate(90deg)}
+.cf-x{border:1px solid var(--gold2);border-top:0;border-radius:0 0 12px 12px;margin:-6px 0 0;padding:12px;background:#fffdf7}
+.cf-xh{font:700 14px var(--sans);color:var(--wine);margin:2px 0 8px}.cf-xh2{font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 4px}
+.cf-xq{font-family:var(--readfont,var(--serif));font-size:18px;line-height:1.5}.cf-xq p{margin:0 0 6px}.cf-xq sup{font:600 11px var(--sans);color:var(--gold);margin-right:3px}
+.cf-xa{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cf-xa .btn{width:auto;padding:8px 12px;font-size:14px}
+.cf-tip{font-size:13.5px;color:var(--muted);margin:4px 0 8px}.cf-xb{margin:0;font-size:15px}
 /* Liturgie : recherche, vignettes, chants/cantiques, croix */
 .lit-search{margin:14px 0 4px}.lit-search input{width:100%;box-sizing:border-box;font:500 18px var(--sans);padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);box-shadow:0 2px 8px rgba(60,40,10,.06)}
 .ls-h{font-size:22px;margin:18px 2px 8px}.ls-h em{font-style:normal;font-size:14px;color:var(--muted)}
@@ -3281,6 +3290,50 @@ const cStem=w=>w.length>6?w.slice(0,6):w.replace(/(es|s|x|e)$/,"");
 const C_WEAK=new Set(["jesus","christ","israel","peuple","homme","hommes","fils","roi","grand","grande"]);
 function cKeys(s){const all=[...new Set(cNorm(s).split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!C_STOP.has(w)))];const strong=all.filter(w=>!C_WEAK.has(w));return [...new Set((strong.length?strong:all).map(cStem))];}
 function cPoints(text){return text.replace(/\s*\([^)]*\)/g,"").split(/\s*[;:.!?]\s+|\s*;\s*|,\s+(?:puis|et|mais)\s+/).map(s=>s.trim().replace(/[.;:,]+$/,"")).filter(s=>s.length>8);}
+// Où se trouve chaque point du résumé dans le chapitre (sans connexion, à partir du texte biblique lui-même)
+const C_ALIAS=[["magnificat","exalte seigneur"],["benedictus","beni seigneur dieu israel"],["beatitudes","heureux"],["nunc dimittis","laisses serviteur paix"],["annonciation","ange marie"],["transfiguration","transfigure"],["notre pere","notre pere"],["decalogue","commandements"],["shema","ecoute israel"],["cene","pain coupe"],["eucharistie","pain coupe corps sang"],["crucifixion","crucifie croix"],["resurrection","ressuscite"],["ascension","enleve ciel"],["pentecote","pentecote esprit"],["genealogie","engendra"],["exode","sortir egypte"],["paques","paque"],["deluge","deluge eaux"],["tentation","tente diable"],["bapteme","baptise"],["multiplication des pains","pains poissons"],["guerison","gueri malade"],["lepreux","lepre"],["paralyse","paralytique"],["sermon sur la montagne","montagne heureux"],["fils prodigue","fils cadet pere"],["bon samaritain","samaritain"],["naissance","enfanta accoucher naquit naitre"],["nait","enfanta naquit"],["mort de","mourut"],["visite","alla salua entra"],["annonce","ange"],["appel","appela suivez"],["priere","pria prier"],["vocation","appela suivez"],["creation","crea"],["couronnement","couronne"],["construction","batit"],["onction","oignit huile"],["victoire","battit vainquit"],["defaite","battus fuirent"],["exil","captivite emmena"],["retour","revinrent retourna"],["mariage","epousa femme"],["sacrifice","holocauste"],["parabole","parabole semblable"],["multiplication","pains poissons rassasies"],["5000","cinq mille"],["4000","quatre mille"],["nourris","pains mangerent"],["tempete","vent mer calme"],["arrestation","saisirent arreter traitre"],["famille","mere freres"],["apparition","apparut"],["envoi","allez envoya"],["mission","allez envoya"],["gethsemani","gethsemane prier"],["larron","malfaiteurs paradis"],["transfigur","visage changea moise elie"],["jugement dernier","brebis boucs nations"],["tu es le christ","christ pierre"],["plus grand","plus grand enfant"],["rejet","prophete patrie"],["intendant","econome"],["marche sur","marchant mer"],["guerison","guerit malades"],["passion","livre souffrir mourir"],["juger","jugez"],["ressusc","ressuscite"],["miracle","guerit"],["gethsemani","oliviers prier"],["flagell","battre verges fouetter"],["voyage","partirent embarquerent naviguerent"],["salutation","saluez"],["amour","charite aime"],["armure","armes"],["souffrances","souffert"],["louange","gloire"],["abaiss","humilie depouille"],["courir","cours course"],["vivre c","vie mort gain"],["associer","joug"],["trinite","pere fils saint esprit grace"],["benediction","grace"],["avertissement","avertis"],["priere","pria prierent"]];
+function cWords(t){return cNorm(t).split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!C_STOP.has(w));}
+const cSt=w=>{const r=w.length>5?w.replace(/(aient|erent|ions|iez|ment|ait|ant|ent|ees|ee|es|er|ez|e|s|x)$/,""):w.replace(/(s|x)$/,"");return (r.length>=3?r:w).slice(0,6);};
+function cLocate(points,vs){if(!points.length||!vs.length)return points.map((p,i)=>({i,none:true}));
+  const VK=vs.map(v=>new Set(cWords(v[1]+" "+(v[2]||"")).map(cSt))),ALLV=vs.map(v=>v[1]).join(" ");
+  const KS=[],CAP=[];
+  const S=points.map(p=>{let q=cNorm(p);for(const [k,v] of C_ALIAS)if(q.includes(k))q+=" "+v;
+    const caps=new Set((p.match(/(^|[\s(«'’-])([A-ZÉÈÊÀÂÎÔÛÇ][a-zà-ÿ]{2,})/g)||[]).map(w=>w.replace(/^[\s(«'’-]+/,"")).filter((w,k)=>k>0||p.indexOf(w)>0||new RegExp("[a-zà-ÿ,;:]\\s+"+w).test(ALLV)).map(w=>cSt(cNorm(w))));
+    const ks=[...new Set(cWords(q).filter(w=>w.length>=4||caps.has(cSt(w))).map(cSt))].filter(k=>!C_WEAK.has(k));KS.push(ks);CAP.push(caps);
+    return VK.map(set=>ks.reduce((s,k)=>s+(set.has(k)?(caps.has(k)?2:1):0),0));});
+  const n=points.length,m=vs.length,NEG=-1e9;
+  // les points sont placés dans l'ordre du chapitre (chaque point après le précédent)
+  const has=S.map(r=>Math.max(0,...r)>0),dp=[],from=[];
+  for(let i=0;i<n;i++){dp.push(new Array(m).fill(NEG));from.push(new Array(m).fill(-1));
+    for(let j=0;j<m;j++){const sc=has[i]?S[i][j]:0;if(i===0){dp[0][j]=sc;continue;}let best=NEG,bk=-1;for(let k=0;k<=j;k++)if(dp[i-1][k]>best){best=dp[i-1][k];bk=k;}dp[i][j]=best+sc;from[i][j]=bk;}}
+  let j=0;for(let k=0;k<m;k++)if(dp[n-1][k]>dp[n-1][j])j=k;
+  const anc=new Array(n);for(let i=n-1;i>=0;i--){anc[i]=j;j=from[i][j];}
+  const res=points.map((p,i)=>({i,a:has[i]?anc[i]:-1,sc:S[i],ks:KS[i]}));
+  const loc=res.filter(r=>r.a>=0);
+  // frontière entre deux points : là où le texte parle le plus du premier et le moins du suivant
+  loc.forEach((r,k)=>{const nx=loc[k+1];if(!nx)return;if(nx.a<=r.a){nx.s=nx.a;return;}
+    let c=0,best=0,bk=nx.a;for(let x=r.a+1;x<=nx.a;x++){c+=r.sc[x-1]-nx.sc[x-1];if(x-1>r.a)c+=0;if(c>=best){best=c;bk=x;}}
+    // ne pas couper avant le premier verset où le point suivant apparaît vraiment
+    // ou bien : le premier verset qui parle vraiment plus du point suivant que du précédent
+    let first=-1;const th=Math.max(1,.6*nx.sc[nx.a]);for(let x=r.a+1;x<=nx.a;x++)if(nx.sc[x]>=th&&r.sc[x]<nx.sc[x]){first=x;break;}
+    nx.s=Math.min(nx.a,first>=0?first:bk);});
+  if(loc[0]){let s=loc[0].a;for(let x=0;x<loc[0].a;x++)if(loc[0].sc[x]>0){s=x;break;}loc[0].s=s;}
+  loc.forEach((r,k)=>{const nx=loc[k+1];r.e=nx?Math.max(r.a,nx.s-1):m-1;if(r.s===undefined)r.s=r.a;if(r.s>r.a)r.s=r.a;
+    // « en bref » : 1 ou 2 petits passages suivis (1 à 3 versets) qui disent le plus de ce point
+    const vk=x=>r.ks.filter(k=>VK[x].has(k));
+    const wins=[];for(let x=r.s;x<=r.e;x++)for(let L=1;L<=3&&x+L-1<=r.e;L++){const xs=[];for(let y=x;y<x+L;y++)xs.push(y);const sc=xs.reduce((s,y)=>s+r.sc[y],0);if(!sc)continue;
+      if(r.sc[x]===0||r.sc[x+L-1]===0&&L>1&&r.sc[x+L-1]===0&&L===3)continue;const w=xs.reduce((s,y)=>s+vs[y][1].split(/\s+/).length,0);wins.push({xs,sc:sc/Math.sqrt(L),w,keys:new Set(xs.flatMap(vk))});}
+    wins.sort((x,y)=>y.sc-x.sc||x.xs[0]-y.xs[0]);
+    const pick=[],got=new Set();let words=0;
+    if(wins[0]){pick.push(wins[0]);wins[0].keys.forEach(k=>got.add(k));words=wins[0].w;
+      const caps=CAP[r.i],cand=wins.filter(w=>w.w+words<=130&&!pick[0].xs.some(x=>w.xs.includes(x)||Math.abs(x-w.xs[0])<2)).map(w=>({w,nc:[...w.keys].filter(k=>!got.has(k)&&caps.has(k)).length,ng:[...w.keys].filter(k=>!got.has(k)).length})).filter(c=>c.ng>0);
+      cand.sort((x,y)=>y.nc-x.nc||y.w.sc-x.w.sc);if(cand[0]){pick.push(cand[0].w);words+=cand[0].w.w;}}
+    let top=pick.flatMap(p=>p.xs).sort((x,y)=>x-y);
+    // un seul verset très court : on ajoute la suite de la phrase pour que ce soit compréhensible
+    let tw=top.reduce((s,x)=>s+vs[x][1].split(/\s+/).length,0),last=top[top.length-1];
+    while(top.length&&tw<30&&last<r.e&&top.length<4){last++;top.push(last);tw+=vs[last][1].split(/\s+/).length;}
+    r.top=top;});
+  return res.map(r=>r.a<0?{i:r.i,none:true}:{i:r.i,from:vs[r.s][0],to:vs[r.e][0],top:r.top.map(x=>vs[x][0])});}
 const C_OPEN=["Merci d'avoir pris ce temps pour écrire 🙏","C'est beau de mettre la Parole de Dieu dans tes propres mots 🙏","Merci pour ce que tu as écrit, chaque mot compte 🙏","Quelle bonne habitude d'écrire après ta lecture 🙏"];
 function comprisFeedback(user,it){
   const pts=cPoints(it.text), uk=new Set(cKeys(user)), seen=[],more=[];
@@ -3288,12 +3341,32 @@ function comprisFeedback(user,it){
   const words=user.trim().split(/\s+/).filter(Boolean).length, open=C_OPEN[(user.length+pts.length)%C_OPEN.length];
   let h=`<p class="cf-open">${open}</p>`;
   if(words<4) h+=`<p>Même une seule phrase, c'est déjà un vrai pas. Tu pourras en ajouter quand tu voudras.</p>`;
-  if(seen.length) h+=`<p class="cf-k">✓ Ce que tu as bien retenu</p><ul>${seen.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
-  if(more.length) h+=`<p class="cf-k">${seen.length?"➕ Pour compléter ce que tu as compris":"📖 Les points importants de ce chapitre, pour t'aider"}</p><ul>${more.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
+  if(pts.length) h+=`<p class="cf-tip">👆 Touche un point ci-dessous pour voir où il est dans le chapitre et ce que dit la Bible, en bref.</p>`;
+  const li=p=>`<li class="cf-pt" data-pi="${pts.indexOf(p)}"><button class="cf-pb" aria-expanded="false"><span>${esc(p)}</span><i>›</i></button><div class="cf-x" hidden></div></li>`;
+  if(seen.length) h+=`<p class="cf-k">✓ Ce que tu as bien retenu</p><ul class="cf-ul">${seen.map(li).join("")}</ul>`;
+  if(more.length) h+=`<p class="cf-k">${seen.length?"➕ Pour compléter ce que tu as compris":"📖 Les points importants de ce chapitre, pour t'aider"}</p><ul class="cf-ul">${more.map(li).join("")}</ul>`;
+
   if(!more.length&&seen.length) h+=`<p>Tu as retrouvé tous les points principaux du chapitre. Que Dieu bénisse ta lecture !</p>`;
   h+=`<p class="cf-end">Tout ce que tu as compris personnellement compte aussi, même si ce n'est pas dans ce résumé : l'Esprit Saint parle à chacun. Chacun avance à son rythme. Si une question reste, garde-la pour ton abouna ou pour la prochaine lecture.</p>`;
   return h;
 }
+// toucher un point → où il est dans le chapitre, ce que dit le texte (versets de la Bible), et les Pères s'ils en parlent
+function cBindPoints(fb,b,it){const pts=cPoints(it.text);let locP=null;
+  const getLoc=()=>locP||(locP=getBook(b.en).then(ch=>{const vs=ch[it.c-1]||[];return {vs,loc:cLocate(pts,vs)};}));
+  fb.querySelectorAll(".cf-pt").forEach(li=>{const bt=li.querySelector(".cf-pb"),x=li.querySelector(".cf-x");
+    bt.onclick=async()=>{const open=x.hidden;fb.querySelectorAll(".cf-x").forEach(o=>{if(o!==x){o.hidden=true;o.previousElementSibling.setAttribute("aria-expanded","false");}});
+      x.hidden=!open;bt.setAttribute("aria-expanded",open);if(!open)return;
+      if(!x.dataset.ok){x.innerHTML=`<p class="small muted">…</p>`;let d;try{d=await getLoc();}catch(e){x.innerHTML=`<p class="small muted">Le texte du chapitre n'a pas pu se charger.</p>`;return;}
+        const r=d.loc[+li.dataset.pi],vt=n=>{const v=d.vs.find(v=>v[0]===n);return v?(isOrig()||!v[2]?v[1]:v[2]):"";};
+        if(!r||r.none){x.innerHTML=`<p class="cf-xb">Ce point résume une idée de tout le chapitre : relis-le en entier pour le retrouver.</p>`;}
+        else{const peres=[...document.querySelectorAll("#peres .pv[data-v]")].map(e=>+e.dataset.v).filter(v=>v>=r.from&&v<=r.to);
+          x.innerHTML=`<div class="cf-xh">📍 ${r.from===r.to?"Verset "+r.from:"Versets "+r.from+" à "+r.to}</div>
+          <div class="cf-xh2">📜 Ce que dit la Bible, en bref</div>
+          <div class="cf-xq">${r.top.map(n=>`<p><sup>${n}</sup>${esc(vt(n))}</p>`).join("")}</div>
+          <div class="cf-xa"><button class="btn ghost cf-go" data-from="${r.from}" data-to="${r.to}">📖 Lire ${r.from===r.to?"ce verset":"ces versets"}</button>${peres.length?`<button class="btn ghost cf-pe" data-v="${peres[0]}">✠ Ce qu'en disent les Pères</button>`:""}</div>`;
+          x.querySelector(".cf-go").onclick=e=>{const f=+e.currentTarget.dataset.from,t=+e.currentTarget.dataset.to,ps=[...document.querySelectorAll("#rt p[data-v]")].filter(p=>+p.dataset.v>=f&&+p.dataset.v<=t);if(ps[0]){ps[0].scrollIntoView({block:"center",behavior:"smooth"});ps.forEach(p=>{p.classList.remove("flash");void p.offsetWidth;p.classList.add("flash");});}};
+          const pe=x.querySelector(".cf-pe");if(pe)pe.onclick=()=>{const q=document.querySelector(`#peres .pv[data-v="${pe.dataset.v}"]`);const bq=q&&q.closest(".pa")?q.closest(".pa").previousElementSibling:null;const tgt=(bq&&bq.previousElementSibling&&bq.previousElementSibling.previousElementSibling)||q;if(tgt){tgt.scrollIntoView({block:"center",behavior:"smooth"});tgt.classList.remove("flash");void tgt.offsetWidth;tgt.classList.add("flash");}};}
+        x.dataset.ok=1;}};});}
 function renderCompris(b,it){
   const box=document.getElementById("compris");if(!box)return;
   const k=b.en+"|"+it.c, saved=((state.compris||{})[k]||{}).t||"";
@@ -3302,11 +3375,12 @@ function renderCompris(b,it){
   <textarea id="compTa" rows="4" placeholder="Par exemple : Dieu crée le monde en six jours, et il voit que c'est bon…">${esc(saved)}</textarea>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn main" id="compGo" style="width:auto;flex:1">✨ M'aider à compléter</button>${saved?'<button class="btn ghost" id="compDel" style="width:auto">Effacer</button>':""}</div>
   <div id="compFb" class="cf" ${saved?"":"hidden"}>${saved?comprisFeedback(saved,it):""}</div>`;
+  if(saved)cBindPoints(document.getElementById("compFb"),b,it);
   document.getElementById("compGo").onclick=()=>{
     const t=document.getElementById("compTa").value.trim();
     if(!t){toast("Écris quelques mots, même une phrase suffit 🙂");document.getElementById("compTa").focus();return;}
     state.compris=state.compris||{};state.compris[k]={t,at:localDay()};save();
-    const fb=document.getElementById("compFb");fb.innerHTML=comprisFeedback(t,it);fb.hidden=false;fb.scrollIntoView({block:"nearest",behavior:"smooth"});};
+    const fb=document.getElementById("compFb");fb.innerHTML=comprisFeedback(t,it);cBindPoints(fb,b,it);fb.hidden=false;fb.scrollIntoView({block:"nearest",behavior:"smooth"});};
   const del=document.getElementById("compDel");
   if(del) del.onclick=()=>confirmBox("Effacer ce que tu as écrit ?","Ton texte pour ce chapitre sera supprimé.",()=>{delete state.compris[k];save();renderCompris(b,it);toast("Effacé");});
 }
@@ -3636,7 +3710,7 @@ document.getElementById("onbBack").onclick=()=>{if(onbStep>0){onbStep--;renderOn
 document.getElementById("onbSkip").onclick=()=>{onbDl=false;closeOnb();};
 // ---------- Hors connexion ----------
 const FONT_FILES=["cormorant-garamond-latin-500-normal", "cormorant-garamond-latin-600-normal", "cormorant-garamond-latin-700-normal", "source-sans-3-latin-400-normal", "source-sans-3-latin-600-normal", "eb-garamond-latin-400-normal", "lora-latin-400-normal", "atkinson-hyperlegible-latin-400-normal", "nunito-latin-400-normal", "opendyslexic-latin-400-normal", "merriweather-latin-400-normal","crimson-pro-latin-400-normal","libre-baskerville-latin-400-normal","spectral-latin-400-normal","alegreya-latin-400-normal","playfair-display-latin-400-normal","cinzel-latin-400-normal","im-fell-english-latin-400-normal","unifrakturmaguntia-latin-400-normal","inter-latin-400-normal","open-sans-latin-400-normal","montserrat-latin-400-normal","raleway-latin-400-normal","quicksand-latin-400-normal","lexend-latin-400-normal","comic-neue-latin-400-normal","dancing-script-latin-400-normal","satisfy-latin-400-normal","caveat-latin-400-normal","kalam-latin-400-normal","patrick-hand-latin-400-normal","indie-flower-latin-400-normal","courier-prime-latin-400-normal"];
-const OFF_CACHE="bible-copte-v26";
+const OFF_CACHE="bible-copte-v27";
 const DATA_PREFIX="";
 function bookFiles(){const s=new Set();SECTIONS.forEach(x=>x.books.forEach(b=>s.add(DATA_PREFIX+b.en.toLowerCase().replace(/ /g,"-")+".json")));return [...s];}
 let offlineOK=false;
