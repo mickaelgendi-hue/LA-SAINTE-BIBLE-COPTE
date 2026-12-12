@@ -23,6 +23,7 @@ Une application web pour lire **toute la Bible de l'Église copte orthodoxe**, l
 - Lecture chapitre par chapitre : « Chapitre suivant » valide automatiquement le chapitre lu.
 - Livres propres à la Bible copte inclus : Tobie, Judith, Sagesse, Siracide, Baruch, 1-2 Maccabées, Daniel 13-14, Esther grec, Psaume 151.
 - Numérotation des Psaumes de la Septante (la même que l'Agpeya).
+- **Agpeya** (livre des heures copte) dans l'onglet Liturgie : les 7 prières du jour et de la nuit, la prière de minuit (3 services) et la prière du Voile, chaque heure écrite en entier, avec sommaire cliquable, diapo/TV et lecture sans connexion. Psaumes (Septante) et évangiles tirés de la Bible de l'appli ; prières traduites en français simple.
 
 ## Mettre l'app en ligne avec GitHub Pages
 
